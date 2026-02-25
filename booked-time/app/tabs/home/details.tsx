@@ -1,8 +1,8 @@
 import { View, Text, Button } from "react-native";
-import { useRouter, useLocalSearchParams } from "expo-router"; // <-- change here
+import { useRouter, useLocalSearchParams } from "expo-router";
 
 export default function DetailsScreen() {
-  const { name } = useLocalSearchParams<{ name: string }>(); // <-- change here
+  const { name } = useLocalSearchParams<{ name: string }>();
   const router = useRouter();
 
   return (
