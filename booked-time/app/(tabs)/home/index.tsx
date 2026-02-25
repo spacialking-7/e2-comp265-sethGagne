@@ -6,8 +6,11 @@ export default function HomeScreen() {
 
   return (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Text>Home Screen</Text>
-      <Button title="Go to Details" onPress={() => router.push("/(tabs)/home/details")} />
+      <Text style={{ fontSize: 24 }}>Home Screen</Text>
+      <Button
+        title="Go to Details"
+        onPress={() => router.push("/(tabs)/home/details?name=Expo")}
+      />
     </View>
   );
 }

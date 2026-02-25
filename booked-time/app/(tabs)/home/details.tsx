@@ -1,30 +1,15 @@
-import { View, Text, StyleSheet } from "react-native";
-import { useLocalSearchParams } from "expo-router";
+import { View, Text, Button } from "react-native";
+import { useRouter, useLocalSearchParams } from "expo-router"; // <-- change here
 
 export default function DetailsScreen() {
-  const { message } = useLocalSearchParams();
+  const { name } = useLocalSearchParams<{ name: string }>(); // <-- change here
+  const router = useRouter();
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Details Screen</Text>
-      <Text style={styles.message}>{message}</Text>
+    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+      <Text style={{ fontSize: 24 }}>Details Screen</Text>
+      <Text>Received: {name}</Text>
+      <Button title="Go Back" onPress={() => router.back()} />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: "bold",
-    marginBottom: 10,
-  },
-  message: {
-    fontSize: 18,
-    color: "gray",
-  },
-});
